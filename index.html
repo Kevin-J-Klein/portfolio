@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Portfolio Kevin Klein</title>
+<meta name="description" content="Projektportfolio von Kevin Klein: KI, Machine Learning und Datenverarbeitung.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:#ffcb2e;--dark:#24121f;--bg:light-dark(#fff,#1b0e18);--ink:light-dark(#24121f,#f8eef2);--soft:light-dark(#6a5363,#c9b3bf);--line:light-dark(#e6dbe1,#46303f);--hot:light-dark(#d5311a,#ff7a5c);--tint:light-dark(#fff3cc,#33202c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,46px);font-weight:600}h3{font-size:22px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+section{padding-block:clamp(48px,7vw,92px)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
+.two h2{margin-bottom:18px}
+.meta{color:var(--soft);font-size:15px}.go{font-weight:600;display:inline-block;padding-block:9px;margin-right:20px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sun);color:var(--dark);color-scheme:light;padding-top:clamp(36px,5vw,64px)}
+.hero h1{font-size:clamp(40px,8vw,52px);font-weight:700}
+.hero .role{font:600 clamp(21px,3vw,27px)/1.25 "Familjen Grotesk",system-ui,sans-serif;margin:8px 0 16px}
+.hero .lead{font-size:18px;max-width:58ch}
+.btn{display:inline-block;background:var(--dark);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;margin:6px 10px 0 0}
+.btn.b{background:none;color:var(--dark);box-shadow:inset 0 0 0 2px var(--dark)}
+.top{background:var(--dark);margin-top:clamp(32px,4vw,52px)}
+.top .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;padding-block:14px}
+.top a{color:#f8eef2;text-decoration:none;padding:14px 0;line-height:1.4;font-size:15px}
+.top b{display:block;font:600 19px/1.25 "Familjen Grotesk",system-ui,sans-serif;color:var(--sun);margin-bottom:4px}
+.top a:hover b{text-decoration:underline}
+@media(max-width:900px){.top .in{grid-template-columns:minmax(0,1fr)}.top a+a{border-top:1px solid #4d3645}}
+</style>
+<header class="hero">
+ <div class="in">
+  <h1>Kevin Klein</h1>
+  <p class="role">Projektportfolio</p>
+  <p class="lead">Eine Auswahl meiner Projekte aus KI, Machine Learning und Datenverarbeitung. Bei jedem steht, was ich gemacht habe, womit und was dabei herauskam.</p>
+  <a class="btn" href="https://github.com/Kevin-J-Klein">GitHub</a><a class="btn b" href="mailto:kev.j.klein@gmail.com">kev.j.klein@gmail.com</a>
+ </div>
+ <nav class="top" aria-label="Projekte"><div class="in">
+  <a href="#rag"><b>KI-Dokumentensuche</b>RAG mit eigenem MCP-Server</a>
+  <a href="#pollen"><b>Pollen-Radar</b>Datenpipeline, läuft täglich</a>
+  <a href="#berichte"><b>Automatische Berichte</b>Von Excel zu Report und Dashboard</a>
+  <a href="#modelle"><b>nnU-Net</b>Deep Learning mit 3D-Bildern</a>
+  <a href="#bachelorarbeit"><b>Bachelorarbeit</b>Statistik mit klinischen Daten</a>
+  <a href="#sonne"><b>Sonnenflecken</b>Parallel rechnen, 23-mal schneller</a>
+ </div></nav>
+</header>
+
+<main>
+<style>
+.qs{display:grid;gap:8px;margin-bottom:22px}
+.qs button{font:500 16px/1.35 Figtree,system-ui,sans-serif;text-align:left;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:8px;padding:11px 15px;min-height:44px;cursor:pointer}
+.qs button:hover{border-color:var(--ink)}.qs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#24121f;font-weight:600}
+.hit{border-top:1px solid var(--line);padding:14px 0}.hit p{margin:0 0 4px}.hit small{color:var(--soft);font-size:14px}
+.note{background:var(--tint);border-radius:8px;padding:14px 16px;margin:10px 0 14px;max-width:none}
+#hits{min-height:330px}
+</style>
+<section id="rag"><div class="in two">
+ <div>
+  <h2>Dokumente nach Bedeutung durchsuchen</h2>
+  <p>Ein kleines RAG-Projekt mit eigenem MCP-Server. Ein KI-Assistent wie Claude kann darüber Dokumente durchsuchen und Zahlen aus einer Tabelle abfragen. Die Antwort formuliert der Assistent aus den gefundenen Abschnitten, und jeder Abschnitt nennt seine Quelle.</p>
+  <p>Die Texte werden in Absätze zerlegt, mit einem mehrsprachigen Modell in Vektoren umgewandelt und in einer Vektordatenbank gespeichert. Embedding-Modell und Datenbank laufen lokal auf meinem Rechner.</p>
+  <p>Passt kein Abschnitt gut genug, meldet die Suche das, statt irgendeinen Text zu liefern.</p>
+  <p class="meta">Python, MCP, ChromaDB, sentence-transformers, pandas<br>Privates Lernprojekt 2026 mit fiktiven Daten, nicht produktiv im Einsatz.</p>
+ </div>
+ <div>
+  <h3 style="margin-bottom:14px">Vier Fragen an den Server</h3>
+  <div class="qs" id="qs"></div>
+  <div id="hits" aria-live="polite"></div>
+  <p class="meta">Gespeicherte Ausgaben des Servers. Je kleiner die Distanz, desto ähnlicher der Text.</p>
+ </div>
+</div></section>
+
+<style>
+#pollen{background:var(--tint)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:34px 0 0;padding:0;list-style:none}
+.flow li{background:var(--dark);color:#f8eef2;padding:18px 18px 20px}.flow li:last-child{background:var(--sun);color:#24121f}
+.flow b{display:block;font:600 20px/1.2 "Familjen Grotesk",system-ui,sans-serif;margin-bottom:6px}.flow span{font-size:15px;line-height:1.45;display:block}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:7px;font-size:15px}
+.tr{position:relative;height:30px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
+.tr i{position:absolute;top:3px;bottom:3px;background:var(--hot);border-radius:4px}
+.tr em{position:absolute;top:3px;font:500 13px/24px Figtree,sans-serif;white-space:nowrap}
+.mon{position:relative;height:22px;font-size:13px;color:var(--soft)}.mon span{position:absolute}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px clamp(16px,4vw,34px);margin:22px 0}
+.facts b{display:block;font:600 clamp(26px,4vw,34px)/1.1 "Familjen Grotesk",system-ui,sans-serif}.facts span{font-size:14px;color:var(--soft)}
+</style>
+<section id="pollen"><div class="in">
+ <div class="two">
+  <div>
+   <h2>Pollen-Radar: jeden Tag frische Daten</h2>
+   <p>Eine Datenpipeline für Pollen- und Wetterdaten von MeteoSchweiz, von den CSV-Rohdateien bis zu geprüften Auswertungstabellen. Sie läuft täglich automatisch auf Databricks. Lokal startet sie ohne Cloud-Konto.</p>
+   <div class="facts"><div><b>12</b><span>Messstationen</span></div><div><b>25</b><span>Datentests</span></div><div><b>124'000</b><span>Pollenzeilen</span></div></div>
+   <p>Jede Änderung wird bei einem Pull Request automatisch geprüft. Noch offen sind ein Dashboard und eine Aktualitätsprüfung pro Station.</p>
+   <p><a class="go" href="https://github.com/Kevin-J-Klein/pollen-radar">Code auf GitHub</a><a class="go" href="https://kevin-j-klein.github.io/pollen-radar/architektur.html">Interaktives Schaubild</a></p>
+   <p class="meta">Python, SQL, dbt, Databricks, DuckDB, Azure DevOps, Git<br>Eigenes Projekt, seit 2026</p>
+  </div>
+  <div>
+   <h3>Pollensaison in Zürich, 2025</h3>
+   <p class="meta">In dieser Zeit wurden 5 bis 95 % der Jahressumme gemessen.</p>
+   <div id="season"></div>
+   <p class="meta" style="margin-top:12px">Während der Haselsaison gab es an 16 Tagen Frost, während der Birkensaison an keinem. Quelle: MeteoSchweiz, eigene Auswertung.</p>
+  </div>
+ </div>
+ <ol class="flow"><li><b>Laden</b><span>Python holt die CSV-Dateien und legt sie unverändert ab.</span></li><li><b>Bronze</b><span>Rohdaten als Text, mit Quelldatei und Ladezeitpunkt.</span></li><li><b>Silver</b><span>Datentypen gesetzt, Duplikate entfernt, Saison berechnet.</span></li><li><b>Gold</b><span>Fertige Tabellen für Auswertungen, bei jedem Lauf getestet.</span></li></ol>
+</div></section>
+
+<style>
+#cases{display:flex;align-items:flex-end;gap:3px;height:210px;border-bottom:2px solid var(--ink);margin-top:18px}
+#cases i{flex:1;background:var(--sun);border-radius:3px 3px 0 0}#cases i.no{background:var(--hot);height:5px!important}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.steps b{font:600 19px/1.25 "Familjen Grotesk",system-ui,sans-serif}.steps span{font-size:16px;line-height:1.5}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr)}}
+#modelle,#sonne{background:var(--tint);--line:light-dark(#e3d19a,#5a4351)}
+</style>
+<section id="berichte"><div class="in two">
+ <div>
+  <h2>Aus Excel-Dateien werden fertige Berichte</h2>
+  <p>Für das Startup Databiomix haben wir einen Ablauf entwickelt, der die Auswertung von Mikrobiom-Daten automatisiert. Solche Auswertungen entstehen oft von Hand. Beim Industriepartner fiel danach weniger manuelle Arbeit an.</p>
+  <p>Von mir stammen unter anderem das Dashboard, die Visualisierungen und die Berichtsvorlage. Eine Herausforderung war das Tempo der interaktiven Grafiken. Dazu habe ich die Laufzeiten analysiert.</p>
+  <p class="meta">R, Quarto, Shiny, plotly, phyloseq, Git<br>Projektarbeit ZHAW 2025, zu zweit, mit Industriepartner</p>
+ </div>
+ <ul class="steps">
+  <li><b>Excel einlesen</b><span>Standardisierte Dateien mit Messwerten und Angaben zu den Proben</span></li>
+  <li><b>Daten aufbereiten</b><span>Umwandlung in ein einheitliches Datenobjekt, mit dem alle Auswertungen arbeiten</span></li>
+  <li><b>Auswerten</b><span>Vielfalt innerhalb und zwischen den Proben, Unterschiede zwischen Gruppen</span></li>
+  <li><b>Dashboard</b><span>Interaktive Grafiken, um die Daten selbst zu erkunden</span></li>
+  <li><b>Bericht</b><span>Automatisch erzeugtes PDF oder HTML, immer gleich aufgebaut</span></li>
+  <li><b>Handbuch</b><span>Anleitung für die Personen, die damit arbeiten</span></li>
+ </ul>
+</div></section>
+
+<section id="modelle"><div class="in two">
+ <div>
+  <h2>nnU-Net trainieren und ehrlich messen</h2>
+  <p>In meiner Projektarbeit habe ich zwei nnU-Net-Modelle trainiert, die Aneurysmen in 3D-Gefässbildern finden und einzeichnen. Eines lernte mit dem Datensatz CADA, das andere zusätzlich mit AneuRisk. Trainiert wurde auf dem Cluster der ZHAW.</p>
+  <p>Der grössere Teil war die Auswertung. Ich habe eine Pipeline gebaut, die Vorhersage und Referenz pro Bildpunkt, pro Aneurysma und pro Fall vergleicht. Dafür ordnet sie jedes gefundene Objekt dem passenden Aneurysma zu und berechnet Dice, IoU, Hausdorff-Distanz, Recall und Precision.</p>
+  <p>Mit mehr Trainingsdaten fand das Modell in einem weiteren, nicht öffentlichen Datensatz mehr Aneurysmen, schlug aber auch deutlich öfter falsch an. Ein drittes, vortrainiertes Transformer-Modell liess sich nicht auswerten, weil es zu instabil lief.</p>
+  <p class="meta">Python, nnU-Net, NumPy, NIfTI, Jupyter<br>Projektarbeit ZHAW 2025, Einzelarbeit</p>
+ </div>
+ <div>
+  <h3>17 von 24 Aneurysmen gefunden</h3>
+  <p class="meta" style="margin:6px 0 0">CADA-Modell, getestet mit 23 Bildern aus AneuRisk. Dice-Wert pro Bild, 1 wäre perfekt. Rot: keine Übereinstimmung.</p>
+  <div id="cases" role="img" aria-label="Dice-Werte für 23 Bilder. In 5 Bildern liegt der Wert bei 0, in den meisten anderen zwischen 0.7 und 0.92."></div>
+  <div class="facts"><div><b>0.81</b><span>Dice pro gefundenem Aneurysma</span></div><div><b>0.61</b><span>Dice über alle Bilder</span></div><div><b>4</b><span>Fehlalarme</span></div></div>
+ </div>
+</div></section>
+
+<section id="bachelorarbeit"><div class="in two">
+ <div>
+  <h2>Bachelorarbeit: Statistik mit klinischen Daten</h2>
+  <p>Ob ein Aneurysma gerissen ist, hängt auch davon ab, wo es liegt. Ärztinnen und Ärzte teilen die Lage aber ganz unterschiedlich ein. Ich habe untersucht, wie stark diese Einteilung die statistischen Modelle beeinflusst, und eine eigene, anatomisch begründete Einteilung entwickelt.</p>
+  <p>Die Daten stammen aus einem Spital in Genf und aus einem internationalen Register, zusammen mehrere Tausend Fälle. Beide waren anders kodiert und mussten zuerst auf ein gemeinsames Schema gebracht werden.</p>
+  <p>Alle Einteilungen habe ich mit denselben übrigen Variablen und denselben Fällen verglichen. Nur so liegt ein Unterschied wirklich an der Einteilung.</p>
+  <p class="meta">Python, pandas, statsmodels, scikit-learn, SciPy, R (lme4)<br>ZHAW 2026, Einzelarbeit. Der Code ist wegen der Patientendaten nicht öffentlich.</p>
+ </div>
+ <ul class="steps">
+  <li><b>Gruppen vergleichen</b><span>Chi-Quadrat-Test, Fisher-Test und Mann-Whitney-U-Test, Cramérs V und Spearman-Korrelation</span></li>
+  <li><b>Modellieren</b><span>Logistische Regression mit einer und mit mehreren Variablen, Auswahl der Variablen durch Backward Elimination</span></li>
+  <li><b>Vorhersage prüfen</b><span>ROC-Kurven und AUC mit 5-facher Kreuzvalidierung</span></li>
+  <li><b>Modelle vergleichen</b><span>AIC, BIC, Pseudo-R² und Likelihood-Ratio-Tests</span></li>
+  <li><b>Kalibrierung prüfen</b><span>Hosmer-Lemeshow-Test: Stimmen die vorhergesagten Wahrscheinlichkeiten mit der Realität überein?</span></li>
+  <li><b>Spitäler berücksichtigen</b><span>Gemischtes Modell (GLMM), weil sich die Zentren im Register stark unterscheiden</span></li>
+  <li><b>Seltene Fälle</b><span>Exakte Verfahren für Odds Ratios, wo eine Gruppe keine Ereignisse hatte</span></li>
+ </ul>
+</div></section>
+
+<style>
+.run{margin:0 0 20px}.run div{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.run i{display:block;height:42px;border-radius:4px;margin-top:6px}
+</style>
+<section id="sonne"><div class="in two">
+ <div>
+  <h2>23-mal schneller auf dem Rechencluster</h2>
+  <p>Ein Modell mit 30 Parametern wird an 38'580 tägliche Sonnenfleckenzahlen angepasst. Das Optimierungsverfahren heisst Simulated Annealing. Es probiert viele kleine Änderungen aus und nimmt anfangs auch schlechtere an, um nicht zu früh stecken zu bleiben.</p>
+  <p>Die Suche nach den besten Einstellungen habe ich auf 32 Prozessorkerne verteilt und auf dem Linux-Cluster der ZHAW gerechnet. Der mittlere quadratische Fehler sank von 3'751 mit den Startwerten auf 597.</p>
+  <p class="meta">Python, NumPy, multiprocessing, Slurm, Bash<br>ZHAW 2024. Die Simulated-Annealing-Funktion baut auf der Kursvorlage auf.</p>
+ </div>
+ <div>
+  <h3 style="margin-bottom:20px">Rechenzeit für 400 Kombinationen</h3>
+  <div class="run"><div><span>Nacheinander</span><span>5 h 45 min</span></div><i style="background:var(--soft);width:100%"></i></div>
+  <div class="run"><div><span>Parallel auf 32 Kernen</span><span>15 min</span></div><i style="background:var(--hot);width:4.3%"></i></div>
+  <img src="fit.png" alt="Diagramm: gemessene Sonnenfleckenzahlen in Blau, angepasstes Modell als rote Linie, 1890 bis 1996" style="display:block;width:100%;height:auto;margin-top:30px;border-radius:6px">
+  <p class="meta" style="margin-top:8px">Blau die täglichen Messwerte, rot das angepasste Modell.</p>
+ </div>
+</div></section>
+
+<style>
+#studium{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 48px;padding:26px 0;border-top:1px solid var(--line)}
+.row p{margin-bottom:8px}.row .meta{margin:0}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="studium"><div class="in">
+ <h2 style="margin-bottom:34px">Weitere Projekte aus dem Studium</h2>
+ <article class="row"><h3>Zellbilder klassifizieren mit einem CNN</h3><div><p>Ein eigenes neuronales Netz ordnet 25'000 Zellbilder des Gebärmutterhalses fünf Klassen zu. Mit Grad-CAM haben wir sichtbar gemacht, welche Bildbereiche für die Entscheidung des Modells wichtig waren. Auf den Testdaten lag das Modell fast immer richtig. Das werten wir als Warnsignal: Die Bilder sind sich zu ähnlich, um daraus auf den klinischen Alltag zu schliessen.</p><p class="meta">Python, TensorFlow/Keras, OpenCV. Zu zweit, 2025</p></div></article>
+ <article class="row"><h3>Brustkrebs in Gewebeschnitten erkennen</h3><div><p>Rund 70'000 Zellkerne mit StarDist segmentiert, Merkmale zu Form und Textur berechnet und damit Random Trees trainiert, einmal pro Bildausschnitt und einmal pro Zelle. Eine Krebsvorstufe erkannte nur die Variante mit Bildausschnitten, weil einzelne Zellen den Gewebeaufbau nicht zeigen.</p><p class="meta">QuPath, StarDist, Random Trees. Kursprojekt, 2026</p></div></article>
+ <article class="row"><h3>Nierenerkrankung aus Laborwerten vorhersagen</h3><div><p>Vergleich von logistischer Regression und Random Forest. Fehlende Werte wurden mit KNN ersetzt, die Modelle mit 5-facher Kreuzvalidierung und ROC-Kurven geprüft.</p><p class="meta">R, caret, randomForest, pROC. Zu viert, 2025</p></div></article>
+ <article class="row"><h3>Bakterienkolonien zählen statt markieren</h3><div><p>In einem Labor waren pro Versuchsrunde rund 540 Zählungen von Hand nötig. Wir haben den Ablauf analysiert, einen Prototyp mit Bildverarbeitung gebaut, Lösungen verglichen und ein Zählgerät samt Umsetzungskonzept empfohlen.</p><p class="meta">Python, OpenCV, Prozessanalyse. Zu zweit, 2025</p></div></article>
+</div></section>
+
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const Q=[
+{q:'Wie werden Leute ohne Internet befragt?',h:[['Die Befragung findet online und telefonisch statt. Personen ohne Internetzugang werden telefonisch erreicht, damit auch ältere Bevölkerungsgruppen vertreten sind.','Stichprobe, Absatz 3','0.623'],['Befragte, die den Fragebogen unrealistisch schnell ausfüllen, werden ausgeschlossen. Ebenso Personen, die bei allen Fragen dieselbe Antwort geben.','Qualitätssicherung, Absatz 1','1.134']],n:'Der richtige Abschnitt steht mit klarem Abstand zuoberst.'},
+{q:'Wie wird verhindert, dass einzelne Personen zu viel Gewicht bekommen?',h:[['Extreme Gewichte werden begrenzt, damit einzelne Befragte das Resultat nicht übermässig beeinflussen.','Gewichtung, Absatz 3','0.720'],['Die Gewichtung passt die Stichprobe an die Struktur der Bevölkerung an, und zwar nach Alter, Geschlecht, Region und Bildung. Als Referenz dienen Daten des Bundesamts für Statistik.','Gewichtung, Absatz 2','1.116']],n:'Frage und Text verwenden andere Wörter, gemeint ist dasselbe.'},
+{q:'Was passiert mit Teilnehmern, die sich einfach durchklicken?',h:[['Da bestimmte Gruppen in der Stichprobe über- oder untervertreten sein können, werden die Antworten gewichtet.','Gewichtung, Absatz 1','1.195'],['Befragte, die den Fragebogen unrealistisch schnell ausfüllen, werden ausgeschlossen. Ebenso Personen, die bei allen Fragen dieselbe Antwort geben.','Qualitätssicherung, Absatz 1','1.326']],n:'Hier zeigt sich eine Grenze: Der richtige Abschnitt kommt erst an zweiter Stelle. Deshalb liefert die Suche mehrere Treffer.'},
+{q:'Was kostet ein Flug nach Peking?',h:[],n:'Kein passender Abschnitt in der Methodendokumentation gefunden.'}];
+const show=n=>{$('qs').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('hits').innerHTML=Q[n].h.map(([t,s,d])=>`<div class="hit"><p>${t}</p><small>${s} · Distanz ${d}</small></div>`).join('')+`<p class="note">${Q[n].n}</p>`};
+$('qs').innerHTML=Q.map((o,i)=>`<button type="button" id="q${i}">${o.q}</button>`).join('');
+Q.forEach((o,i)=>$('q'+i).addEventListener('click',()=>show(i)));show(0);
+
+const D=[.7471,0,.4363,.6964,.8029,0,.8462,.8856,.6802,.6988,.8586,.9138,.4293,.8270,.8322,0,0,.8491,.8008,.8460,0,.9167,.8628].sort((a,b)=>b-a);
+$('cases').innerHTML=D.map(v=>`<i class="${v?'':'no'}" style="height:${v*100}%"></i>`).join('');
+const day=(m,d)=>(Date.UTC(2025,m-1,d)-Date.UTC(2025,0,1))/864e5,L=243;
+const S=[['Hasel',1,30,3,19],['Erle',2,8,3,21],['Esche',3,22,4,20],['Birke',3,30,5,3],['Buche',4,4,5,11],['Eiche',4,12,5,15],['Gräser',5,2,8,15]];
+$('season').innerHTML=S.map(([n,a,b,c,d])=>{const s=day(a,b)/L*100,e=(day(c,d)+1)/L*100,t=`${b}.${a}. bis ${d}.${c}.`;
+ return `<div class="bar"><span>${n}</span><div class="tr"><i style="left:${s}%;width:${e-s}%"></i><em style="${e>65?`right:${100-s}%;padding-right:8px`:`left:${e}%;padding-left:8px`};background:var(--tint)">${t}</em></div></div>`}).join('')+
+ `<div class="bar"><span></span><div class="mon">${['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug'].map((m,i)=>`<span style="left:${day(i+1,1)/L*100}%">${m}</span>`).join('')}</div></div>`;
+}
+</script>
+</body>
+</html>
