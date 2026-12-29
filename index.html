@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset
 .in{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
 section{padding-block:clamp(48px,7vw,92px)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:start}
-.two h2{margin-bottom:18px}
+.two h2{margin-bottom:8px}.sub{font:600 21px/1.3 "Familjen Grotesk",system-ui,sans-serif;margin-bottom:18px;text-wrap:balance}
 .meta{color:var(--soft);font-size:15px}.go{font-weight:600;display:inline-block;padding-block:9px;margin-right:20px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -45,7 +45,7 @@ section{padding-block:clamp(48px,7vw,92px)}
  <div class="in">
   <h1>Kevin Klein</h1>
   <p class="role">Projektportfolio</p>
-  <p class="lead">Eine Auswahl meiner Projekte aus KI, Machine Learning und Datenverarbeitung.</p>
+  <p class="lead">Eine Auswahl meiner Projekte rund um KI, Machine Learning und Daten.</p>
   <a class="btn" href="https://github.com/Kevin-J-Klein">GitHub</a><a class="btn b" href="mailto:kev.j.klein@gmail.com">kev.j.klein@gmail.com</a>
  </div>
  <nav class="top" aria-label="Projekte"><div class="in">
@@ -69,7 +69,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 </style>
 <section id="rag"><div class="in two">
  <div>
-  <h2>Dokumente nach Bedeutung durchsuchen</h2>
+  <h2>KI-Dokumentensuche</h2>
+  <p class="sub">Dokumente nach Bedeutung durchsuchen, nicht nach Stichwort</p>
   <p>Ein kleines RAG-Projekt mit eigenem MCP-Server. Ein KI-Assistent wie Claude kann darüber Dokumente durchsuchen und Zahlen aus einer Tabelle abfragen. Die Antwort formuliert der Assistent aus den gefundenen Abschnitten, und jeder Abschnitt nennt seine Quelle.</p>
   <p>Die Texte werden in Absätze zerlegt, mit einem mehrsprachigen Modell in Vektoren umgewandelt und in einer Vektordatenbank gespeichert. Embedding-Modell und Datenbank laufen lokal auf meinem Rechner.</p>
   <p>Passt kein Abschnitt gut genug, meldet die Suche das, statt irgendeinen Text zu liefern.</p>
@@ -100,7 +101,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 <section id="pollen"><div class="in">
  <div class="two">
   <div>
-   <h2>Pollen-Radar: jeden Tag frische Daten</h2>
+   <h2>Pollen-Radar</h2>
+  <p class="sub">Eine Datenpipeline, die jeden Tag läuft</p>
    <p>Eine Datenpipeline für Pollen- und Wetterdaten von MeteoSchweiz, von den CSV-Rohdateien bis zu geprüften Auswertungstabellen. Sie läuft täglich automatisch auf Databricks. Lokal startet sie ohne Cloud-Konto.</p>
    <div class="facts"><div><b>12</b><span>Messstationen</span></div><div><b>25</b><span>Datentests</span></div><div><b>124'000</b><span>Pollenzeilen</span></div></div>
    <p>Jede Änderung wird bei einem Pull Request automatisch geprüft. Noch offen sind ein Dashboard und eine Aktualitätsprüfung pro Station.</p>
@@ -127,7 +129,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 </style>
 <section id="berichte"><div class="in two">
  <div>
-  <h2>Aus Excel-Dateien werden fertige Berichte</h2>
+  <h2>Automatische Berichte</h2>
+  <p class="sub">Aus Excel-Dateien werden fertige Berichte</p>
   <p>Für das Startup Databiomix haben wir einen Ablauf entwickelt, der die Auswertung von Mikrobiom-Daten automatisiert. Solche Auswertungen entstehen oft von Hand. Beim Industriepartner fiel danach weniger manuelle Arbeit an.</p>
   <p>Von mir stammen unter anderem das Dashboard, die Visualisierungen und die Berichtsvorlage. Eine Herausforderung war das Tempo der interaktiven Grafiken. Dazu habe ich die Laufzeiten analysiert.</p>
   <p class="meta">R, Quarto, Shiny, plotly, phyloseq, Git<br>Projektarbeit ZHAW 2025, zu zweit, mit Industriepartner</p>
@@ -144,7 +147,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 
 <section id="modelle"><div class="in two">
  <div>
-  <h2>nnU-Net trainieren und ehrlich messen</h2>
+  <h2>nnU-Net</h2>
+  <p class="sub">Deep-Learning-Modelle trainieren und ehrlich messen</p>
   <p>In meiner Projektarbeit habe ich zwei nnU-Net-Modelle trainiert, die Aneurysmen in 3D-Gefässbildern finden und einzeichnen. Eines lernte mit dem Datensatz CADA, das andere zusätzlich mit AneuRisk. Trainiert wurde auf dem Cluster der ZHAW.</p>
   <p>Der grössere Teil war die Auswertung. Ich habe eine Pipeline gebaut, die Vorhersage und Referenz pro Bildpunkt, pro Aneurysma und pro Fall vergleicht. Dafür ordnet sie jedes gefundene Objekt dem passenden Aneurysma zu und berechnet Dice, IoU, Hausdorff-Distanz, Recall und Precision.</p>
   <p>Mit mehr Trainingsdaten fand das Modell in einem weiteren, nicht öffentlichen Datensatz mehr Aneurysmen, schlug aber auch deutlich öfter falsch an. Ein drittes, vortrainiertes Transformer-Modell liess sich nicht auswerten, weil es zu instabil lief.</p>
@@ -160,7 +164,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 
 <section id="bachelorarbeit"><div class="in two">
  <div>
-  <h2>Bachelorarbeit: Statistik mit klinischen Daten</h2>
+  <h2>Bachelorarbeit</h2>
+  <p class="sub">Statistik mit klinischen Daten</p>
   <p>Ob ein Aneurysma gerissen ist, hängt auch davon ab, wo es liegt. Ärztinnen und Ärzte teilen die Lage aber ganz unterschiedlich ein. Ich habe untersucht, wie stark diese Einteilung die statistischen Modelle beeinflusst, und eine eigene, anatomisch begründete Einteilung entwickelt.</p>
   <p>Die Daten stammen aus einem Spital in Genf und aus einem internationalen Register, zusammen mehrere Tausend Fälle. Beide waren anders kodiert und mussten zuerst auf ein gemeinsames Schema gebracht werden.</p>
   <p>Alle Einteilungen habe ich mit denselben übrigen Variablen und denselben Fällen verglichen. Nur so liegt ein Unterschied wirklich an der Einteilung.</p>
@@ -183,7 +188,8 @@ section{padding-block:clamp(48px,7vw,92px)}
 </style>
 <section id="sonne"><div class="in two">
  <div>
-  <h2>23-mal schneller auf dem Rechencluster</h2>
+  <h2>Sonnenflecken</h2>
+  <p class="sub">23-mal schneller auf dem Rechencluster</p>
   <p>Ein Modell mit 30 Parametern wird an 38'580 tägliche Sonnenfleckenzahlen angepasst. Das Optimierungsverfahren heisst Simulated Annealing. Es probiert viele kleine Änderungen aus und nimmt anfangs auch schlechtere an, um nicht zu früh stecken zu bleiben.</p>
   <p>Die Suche nach den besten Einstellungen habe ich auf 32 Prozessorkerne verteilt und auf dem Linux-Cluster der ZHAW gerechnet. Der mittlere quadratische Fehler sank von 3'751 mit den Startwerten auf 597.</p>
   <p class="meta">Python, NumPy, multiprocessing, Slurm, Bash<br>ZHAW 2024. Die Simulated-Annealing-Funktion baut auf der Kursvorlage auf.</p>
